@@ -1,0 +1,93 @@
+# pylint: disable=too-few-public-methods,too-many-instance-attributes
+
+import dataclasses
+import os
+import time
+
+import dotenv
+from monitor import Recipients, SmtpAuth
+from slugify import slugify
+
+dotenv.load_dotenv()
+
+
+@dataclasses.dataclass
+class Sap:
+    client_number: str
+    connection_name: str
+    language: str
+    url: str
+
+
+@dataclasses.dataclass
+class Pasta:
+    logs: str
+    originais: str
+    processados: str
+    imagens: str
+    temp: str
+
+
+class Parametros:
+    """Classe para armazenar configurações"""
+
+    def __init__(self, debug: bool = False):
+        self.debug = debug
+        self.nome_processo = "Nome do Bot"
+        self.bot_id = slugify(self.nome_processo, separator="_")
+
+        self.email = self._configuracao_email()
+        self.sap = self._configuracao_sap()
+        self.smtp_auth = SmtpAuth(
+            server=os.getenv("SMTP_SERVER"),
+            port=int(os.getenv("SMTP_PORT")),
+            login=os.getenv("SMTP_LOGIN"),
+            password=os.getenv("SMTP_PASSWORD"),
+            from_email=os.getenv("SMTP_FROM"),
+        )
+
+        raiz = os.path.join(r"d:\Automation Anywhere", os.getlogin(), self.nome_processo)
+        data_hoje = time.strftime("%Y-%m-%d")
+        self.pasta = Pasta(
+            logs=os.path.join(raiz, "Logs", data_hoje),
+            imagens=os.path.join(raiz, "Logs", data_hoje, "Imagens"),
+            originais=os.path.join(raiz, "Originais", data_hoje),
+            processados=os.path.join(raiz, "Processados", data_hoje),
+            temp=os.path.join(raiz, "temp"),
+        )
+        self._criar_pastas()
+
+    def _configuracao_email(self) -> Recipients:
+        if self.debug:
+            return Recipients(
+                to=[""],
+                cc=[""],
+                bcc=[""],
+            )
+        return Recipients(
+            to=[""],
+            cc=[""],
+            bcc=["suporte.valgroup@earqconsultoria.com,monitoramento.rpa@valgroupco.com"],
+        )
+
+    def _configuracao_sap(self) -> Sap:
+        if self.debug:
+            return Sap(
+                client_number="200",
+                connection_name="002 - QUALIDADE S4HANA",
+                language="PT",
+                url=os.getenv("URL_SAP_QAS"),
+            )
+        return Sap(
+            client_number="200",
+            connection_name="001 - PRODUCAO S4HANA",
+            language="PT",
+            url=os.getenv("URL_SAP_PRD"),
+        )
+
+    def _criar_pastas(self) -> None:
+        for caminho in dataclasses.asdict(self.pasta).values():
+            os.makedirs(caminho, exist_ok=True)
+
+
+__all__ = ["Parametros"]
