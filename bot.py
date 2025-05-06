@@ -21,8 +21,7 @@ logging.basicConfig(
 )
 
 BotMaestroSDK.RAISE_NOT_CONNECTED = False
-maestro = BotMaestroSDK.from_sys_args()
-execution = maestro.get_execution()
+execution = BotMaestroSDK.from_sys_args().get_execution()
 
 report = monitor.Report(
     nome_processo=parametros.nome_processo,
@@ -30,7 +29,7 @@ report = monitor.Report(
     logger=logging.getLogger(__name__),
     recipients=parametros.email,
     smtp_auth=parametros.smtp_auth,
-    maestro=monitor.MaestroReport(AutomationTaskFinishStatus, BotMaestroSDK, execution),
+    maestro=monitor.MaestroReport(AutomationTaskFinishStatus, BotMaestroSDK(), execution),
 )
 
 
