@@ -1,6 +1,7 @@
 # pylint: disable=too-few-public-methods,too-many-instance-attributes
 
 import dataclasses
+import getpass
 import os
 import time
 
@@ -46,7 +47,7 @@ class Parametros:
             from_email=os.getenv("SMTP_FROM"),
         )
 
-        raiz = os.path.join(r"d:\Automation Anywhere", os.getlogin(), self.nome_processo)
+        raiz = os.path.join(r"d:\Automation Anywhere", getpass.getuser(), self.nome_processo)
         data_hoje = time.strftime("%Y-%m-%d")
         self.pasta = Pasta(
             logs=os.path.join(raiz, "Logs", data_hoje),
