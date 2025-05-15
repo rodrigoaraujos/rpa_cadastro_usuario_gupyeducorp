@@ -32,8 +32,9 @@ class Pasta:
 class Parametros:
     """Classe para armazenar configurações"""
 
-    def __init__(self, debug: bool = False):
+    def __init__(self, debug: bool = False, pipeline: bool = False):
         self.debug = debug
+        self.pipeline = pipeline
         self.nome_processo = "Nome do Bot"
         self.bot_id = slugify(self.nome_processo, separator="_")
 
@@ -87,8 +88,9 @@ class Parametros:
         )
 
     def _criar_pastas(self) -> None:
-        for caminho in dataclasses.asdict(self.pasta).values():
-            os.makedirs(caminho, exist_ok=True)
+        if not self.pipeline:
+            for caminho in dataclasses.asdict(self.pasta).values():
+                os.makedirs(caminho, exist_ok=True)
 
 
 __all__ = ["Parametros"]
