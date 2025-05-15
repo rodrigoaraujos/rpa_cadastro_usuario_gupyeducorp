@@ -1,5 +1,0 @@
-git+https://ValgroupDevOps@dev.azure.com/ValgroupDevOps/CoE%20Automa%C3%A7%C3%A3o/_git/python-packages@monitor#subdirectory=monitor-pkg
-python-slugify~=8.0.4
-python-dotenv~=1.1.0
-botcity-framework-core>=1.0.0,<2.0
-botcity-maestro-sdk>=0.3.3,<1.0
