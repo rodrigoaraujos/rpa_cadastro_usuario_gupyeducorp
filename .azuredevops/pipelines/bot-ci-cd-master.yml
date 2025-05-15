@@ -1,0 +1,49 @@
+trigger:
+- master
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.x'
+
+- checkout: self
+
+- script: |
+    pip install -r requirements.txt
+  displayName: 'Instalar Dependências Python'
+
+- script: |
+    bot_id=$(python3 .azuredevops/scripts/get_bot_id.py)
+    echo "##vso[task.setvariable variable=botid]$bot_id"
+    echo "Bot id detectado: $bot_id"
+  displayName: 'Extrair bot_id do parametros.py'
+
+- script: |
+    version="$(git rev-parse --short HEAD)"
+    echo "##vso[task.setvariable variable=bot_version]$version"
+    echo "Versão definida: $version"
+  displayName: 'Definir versão do bot a partir do commit'
+
+- script: |
+    mkdir -p build
+    zip -r "build/bot.zip" * -x "build/bot.zip"
+  displayName: 'Criar o bot.zip'
+
+- script: |
+    /bin/bash .azuredevops/scripts/maestro.sh deploy -version "$(bot_version)" -botFile "./build/bot.zip" -botId "$(botid)" -type "python" -repository "DEFAULT"
+  displayName: 'Publicar o Bot'
+  env:
+    SERVER: $(SERVER)
+    LOGIN: $(LOGIN)
+    KEY: $(KEY)
+
+- script: |
+    /bin/bash .azuredevops/scripts/maestro.sh release -version "$(bot_version)" -botId "$(botid)"
+  displayName: 'Promover versão'
+  env:
+    SERVER: $(SERVER)
+    LOGIN: $(LOGIN)
+    KEY: $(KEY)
