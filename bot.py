@@ -9,7 +9,11 @@ from botcity.maestro import AutomationTaskFinishStatus, BotMaestroSDK
 
 from parametros import Parametros
 
-parametros = Parametros(True)
+BotMaestroSDK.RAISE_NOT_CONNECTED = False
+maestro = BotMaestroSDK()
+execution = maestro.from_sys_args().get_execution()
+
+parametros = Parametros(maestro=maestro, debug=True)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -19,9 +23,6 @@ logging.basicConfig(
         logging.StreamHandler(stream=sys.stdout),  # Mostrar log no terminal
     ],
 )
-
-BotMaestroSDK.RAISE_NOT_CONNECTED = False
-execution = BotMaestroSDK.from_sys_args().get_execution()
 
 report = monitor.Report(
     nome_processo=parametros.nome_processo,
@@ -41,7 +42,14 @@ def main():
         report.start()
 
         # Codigo principal vai aqui
-
+        i = 2
+        try:
+            while True:
+                print(10 / i)
+                report.add_exec_data("Divisão", i, True)
+                i = i - 1
+        except ZeroDivisionError:
+            report.add_exec_data("Divisão", i, False, "[BUSINESS] divisão por zero")
         # Codigo principal vai aqui
 
         report.end(success=True)

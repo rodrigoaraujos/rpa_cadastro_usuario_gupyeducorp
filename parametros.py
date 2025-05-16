@@ -18,6 +18,8 @@ class Sap:
     connection_name: str
     language: str
     url: str
+    login: str
+    password: str
 
 
 @dataclasses.dataclass
@@ -32,8 +34,9 @@ class Pasta:
 class Parametros:
     """Classe para armazenar configurações"""
 
-    def __init__(self, debug: bool = False, pipeline: bool = False):
+    def __init__(self, debug: bool = False, maestro = None, pipeline: bool = False):
         self.debug = debug
+        self.maestro = maestro
         self.pipeline = pipeline
         self.nome_processo = "Nome do Bot"
         self.bot_id = slugify(self.nome_processo, separator="_")
@@ -79,12 +82,16 @@ class Parametros:
                 connection_name="002 - QUALIDADE S4HANA",
                 language="PT",
                 url=os.getenv("URL_SAP_QAS"),
+                login=os.getenv(""),
+                password=os.getenv(""),
             )
         return Sap(
             client_number="200",
             connection_name="001 - PRODUCAO S4HANA",
             language="PT",
             url=os.getenv("URL_SAP_PRD"),
+            login=self.maestro.get_credential(label="", key=""),
+            password=self.maestro.get_credential(label="", key=""),
         )
 
     def _criar_pastas(self) -> None:
