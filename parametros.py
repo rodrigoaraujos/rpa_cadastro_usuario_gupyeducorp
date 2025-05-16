@@ -34,7 +34,7 @@ class Pasta:
 class Parametros:
     """Classe para armazenar configurações"""
 
-    def __init__(self, debug: bool = False, maestro = None, pipeline: bool = False):
+    def __init__(self, debug: bool = False, maestro=None, pipeline: bool = False):
         self.debug = debug
         self.maestro = maestro
         self.pipeline = pipeline
@@ -45,7 +45,7 @@ class Parametros:
         self.sap = self._configuracao_sap()
         self.smtp_auth = SmtpAuth(
             server=os.getenv("SMTP_SERVER"),
-            port=int(os.getenv("SMTP_PORT")),
+            port=int(os.getenv("SMTP_PORT", "0")),
             login=os.getenv("SMTP_LOGIN"),
             password=os.getenv("SMTP_PASSWORD"),
             from_email=os.getenv("SMTP_FROM"),
