@@ -1,6 +1,7 @@
 import logging
 import sys
 import time
+import traceback
 from contextlib import suppress
 
 import monitor
@@ -57,7 +58,8 @@ def main():
         screenshot_erro = f"{parametros.pasta.imagens}\\{time.strftime("%Y-%m-%d_%H-%M-%S")}-except.png"
         with suppress(Exception):
             DesktopBot().save_screenshot(screenshot_erro)
-        logging.error("Processo finalizado com erro %s [IMG - %s]", e, screenshot_erro)
+        stack_trace = traceback.format_exc()
+        logging.error("Processo finalizado com erro: %s [IMG - %s]\nStack Trace: %s", e, screenshot_erro, stack_trace)
         report.end(success=False, result_details=str(e))
     finally:
         logging.info("====FIM %s====", parametros.nome_processo)
