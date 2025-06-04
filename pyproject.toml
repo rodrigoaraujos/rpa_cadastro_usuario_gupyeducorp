@@ -22,4 +22,11 @@ disable = [
 ]
 
 # Permitir módulos compilados em C
-extension-pkg-allow-list = ["win32gui", "win32con", "pywintypes"]
+extension-pkg-allow-list = [
+    "win32api",
+    "win32gui",
+    "win32process",
+    "win32con",
+    "pywintypes",
+	"pyodbc"
+]
