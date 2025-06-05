@@ -20,7 +20,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(module)s.%(funcName)s - %(message)s",
     handlers=[
-        logging.FileHandler(f"{parametros.pasta.logs}\\log.txt", "a+"),  # Salvar log
+        logging.FileHandler(f"{parametros.pasta.logs}\\log_{time.strftime("%Y-%m-%d")}.txt", "a+"),  # Salvar log
         logging.StreamHandler(stream=sys.stdout),  # Mostrar log no terminal
     ],
 )
