@@ -72,7 +72,7 @@ class Parametros:
         return Recipients(
             to=[""],
             cc=[""],
-            bcc=["suporte.valgroup@earqconsultoria.com,monitoramento.rpa@valgroupco.com"],
+            bcc=["suporte.valgroup@earqconsultoria.com", "monitoramento.rpa@valgroupco.com"],
         )
 
     def _configuracao_sap(self) -> Sap:
