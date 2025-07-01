@@ -25,10 +25,12 @@ logging.basicConfig(
     ],
 )
 
+logger = logging.getLogger(__name__)
+
 report = monitor.Report(
     nome_processo=parametros.nome_processo,
     bot_id=parametros.bot_id,
-    logger=logging.getLogger(__name__),
+    logger=logger,
     recipients=parametros.email,
     smtp_auth=parametros.smtp_auth,
     maestro=monitor.MaestroReport(AutomationTaskFinishStatus, BotMaestroSDK(), execution),
@@ -43,14 +45,7 @@ def main():
         report.start()
 
         # Codigo principal vai aqui
-        i = 2
-        try:
-            while True:
-                print(10 / i)
-                report.add_exec_data("Divisão", i, True)
-                i = i - 1
-        except ZeroDivisionError:
-            report.add_exec_data("Divisão", i, False, "[BUSINESS] divisão por zero")
+
         # Codigo principal vai aqui
 
         report.end(success=True)
