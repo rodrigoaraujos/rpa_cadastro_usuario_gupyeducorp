@@ -82,16 +82,16 @@ class Parametros:
                 connection_name="002 - QUALIDADE S4HANA",
                 language="PT",
                 url=os.getenv("URL_SAP_QAS"),
-                login=os.getenv(""),
-                password=os.getenv(""),
+                login=os.getenv("SAP_LOGIN"),
+                password=os.getenv("SAP_PASS"),
             )
         return Sap(
             client_number="200",
             connection_name="001 - PRODUCAO S4HANA",
             language="PT",
             url=os.getenv("URL_SAP_PRD"),
-            login=self.maestro.get_credential(label="", key=""),
-            password=self.maestro.get_credential(label="", key=""),
+            login=self.maestro.get_credential(label=self.bot_id, key=""),
+            password=self.maestro.get_credential(label=self.bot_id, key=""),
         )
 
     def _criar_pastas(self) -> None:
