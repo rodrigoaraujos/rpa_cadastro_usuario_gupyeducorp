@@ -2,10 +2,14 @@
 
 import dataclasses
 import getpass
+import logging
 import os
+import sys
 import time
 
 import dotenv
+import monitor
+from botcity.maestro import AutomationTaskFinishStatus, BotMaestroSDK
 from monitor import Recipients, SmtpAuth
 from slugify import slugify
 
@@ -41,16 +45,7 @@ class Parametros:
         self.nome_processo = "Nome do Bot"
         self.bot_id = slugify(self.nome_processo, separator="_")
 
-        self.email = self._configuracao_email()
-        self.sap = self._configuracao_sap()
-        self.smtp_auth = SmtpAuth(
-            server=os.getenv("SMTP_SERVER"),
-            port=int(os.getenv("SMTP_PORT", "0")),
-            login=os.getenv("SMTP_LOGIN"),
-            password=os.getenv("SMTP_PASSWORD"),
-            from_email=os.getenv("SMTP_FROM"),
-        )
-
+        # Configuração de Pastas
         raiz = os.path.join(r"d:\Automation Anywhere", getpass.getuser(), self.nome_processo)
         data_hoje = time.strftime("%Y-%m-%d")
         self.pasta = Pasta(
@@ -61,6 +56,17 @@ class Parametros:
             temp=os.path.join(raiz, "temp"),
         )
         self._criar_pastas()
+
+        # Configuração de Credenciais e E-mail
+        self.email = self._configuracao_email()
+        self.sap = self._configuracao_sap()
+        self.smtp_auth = SmtpAuth(
+            server=os.getenv("SMTP_SERVER"),
+            port=int(os.getenv("SMTP_PORT", "0")),
+            login=os.getenv("SMTP_LOGIN"),
+            password=os.getenv("SMTP_PASSWORD"),
+            from_email=os.getenv("SMTP_FROM"),
+        )
 
     def _configuracao_email(self) -> Recipients:
         if self.debug:
@@ -100,4 +106,29 @@ class Parametros:
                 os.makedirs(caminho, exist_ok=True)
 
 
-__all__ = ["Parametros"]
+def inicializar_componentes(parametros: Parametros, execution):
+    """Inicializa logger e o report."""
+    # Configuração do Logging
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s - %(levelname)s - %(module)s.%(funcName)s - %(message)s",
+        handlers=[
+            logging.FileHandler(f"{parametros.pasta.logs}\\log_{time.strftime('%Y-%m-%d')}.txt", "a+"),
+            logging.StreamHandler(stream=sys.stdout),
+        ],
+    )
+    logger = logging.getLogger(__name__)
+
+    # Configuração do Report
+    report = monitor.Report(
+        nome_processo=parametros.nome_processo,
+        bot_id=parametros.bot_id,
+        logger=logger,
+        recipients=parametros.email,
+        smtp_auth=parametros.smtp_auth,
+        maestro=monitor.MaestroReport(AutomationTaskFinishStatus, BotMaestroSDK(), execution),
+    )
+    return logger, report
+
+
+__all__ = ["Parametros", "inicializar_componentes"]
