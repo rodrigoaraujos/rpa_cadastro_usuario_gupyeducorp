@@ -10,10 +10,9 @@ import time
 import dotenv
 import monitor
 from botcity.maestro import AutomationTaskFinishStatus, BotMaestroSDK
+from google.cloud import secretmanager
 from monitor import Recipients, SmtpAuth
 from slugify import slugify
-
-dotenv.load_dotenv()
 
 
 @dataclasses.dataclass
@@ -44,6 +43,7 @@ class Parametros:
         self.pipeline = pipeline
         self.nome_processo = "Nome do Bot"
         self.bot_id = slugify(self.nome_processo, separator="_")
+        self._env_file()
 
         # Configuração de Pastas
         raiz = os.path.join(r"d:\Automation Anywhere", getpass.getuser(), self.nome_processo)
@@ -59,7 +59,14 @@ class Parametros:
 
         # Configuração de Credenciais e E-mail
         self.email = self._configuracao_email()
-        self.sap = self._configuracao_sap()
+        self.sap = Sap(
+            client_number="200",
+            connection_name="002 - QUALIDADE S4HANA",
+            language="PT",
+            url=os.getenv("URL_SAP"),
+            login=os.getenv("SAP_LOGIN"),
+            password=os.getenv("SAP_PASS"),
+        )
         self.smtp_auth = SmtpAuth(
             server=os.getenv("SMTP_SERVER"),
             port=int(os.getenv("SMTP_PORT", "0")),
@@ -71,7 +78,7 @@ class Parametros:
     def _configuracao_email(self) -> Recipients:
         if self.debug:
             return Recipients(
-                to=[""],
+                to=[f"{getpass.getuser()}@valgroupco.com"],
                 cc=[""],
                 bcc=[""],
             )
@@ -81,24 +88,22 @@ class Parametros:
             bcc=["suporte.valgroup@earqconsultoria.com", "monitoramento.rpa@valgroupco.com"],
         )
 
-    def _configuracao_sap(self) -> Sap:
-        if self.debug:
-            return Sap(
-                client_number="200",
-                connection_name="002 - QUALIDADE S4HANA",
-                language="PT",
-                url=os.getenv("URL_SAP_QAS"),
-                login=os.getenv("SAP_LOGIN"),
-                password=os.getenv("SAP_PASS"),
+    def _env_file(self):
+        if not os.path.exists(".env") and os.getenv("GOOGLE_APPLICATION_CREDENTIALS"):
+            client = secretmanager.SecretManagerServiceClient.from_service_account_json(
+                os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
             )
-        return Sap(
-            client_number="200",
-            connection_name="001 - PRODUCAO S4HANA",
-            language="PT",
-            url=os.getenv("URL_SAP_PRD"),
-            login=self.maestro.get_credential(label=self.bot_id, key=""),
-            password=self.maestro.get_credential(label=self.bot_id, key=""),
-        )
+
+            response = client.access_secret_version(
+                request={"name": f"projects/{os.getenv("GOOGLE_PROJECT_ID")}/secrets/{self.bot_id}/versions/latest"}
+            )
+
+            payload = response.payload.data.decode("UTF-8")
+
+            with open(".env", "w", encoding="utf-8") as env_file:
+                env_file.write(payload)
+
+            dotenv.load_dotenv()
 
     def _criar_pastas(self) -> None:
         if not self.pipeline:
