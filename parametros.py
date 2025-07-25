@@ -89,9 +89,9 @@ class Parametros:
         )
 
     def _env_file(self):
-        if not os.path.exists(".env") and os.getenv("GOOGLE_APPLICATION_CREDENTIALS"):
+        if not os.path.exists(".env") and os.getenv("GCP_RPA_APPLICATION_CREDENTIALS"):
             client = secretmanager.SecretManagerServiceClient.from_service_account_json(
-                os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
+                os.getenv("GCP_RPA_APPLICATION_CREDENTIALS")
             )
 
             response = client.access_secret_version(
