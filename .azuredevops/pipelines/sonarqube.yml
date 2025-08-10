@@ -1,0 +1,39 @@
+trigger:
+- master
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  projectName: $(Build.Repository.Name)
+
+steps:
+- checkout: self
+
+- script: |
+    SANITIZED_PROJECT_KEY=$(echo $(projectName) | sed 's/[^a-zA-Z0-9._:-]/-/g')
+
+    if [[ "$SANITIZED_PROJECT_KEY" =~ ^[0-9]+$ ]]; then
+      SANITIZED_PROJECT_KEY="proj-$SANITIZED_PROJECT_KEY"
+    fi
+
+    echo "Sanitized project key: $SANITIZED_PROJECT_KEY"
+    echo "##vso[task.setvariable variable=sanitizedProjectKey]$SANITIZED_PROJECT_KEY"
+  displayName: "Gerar projectkey para o sonarqube"
+
+- task: SonarQubePrepare@7
+  inputs:
+    SonarQube: 'SonarQubeRPA'
+    scannerMode: 'CLI'
+    configMode: 'manual'
+    cliProjectKey: '$(sanitizedProjectKey)'
+    cliProjectName: '$(projectName)'
+    cliSources: '.'
+
+- task: SonarQubeAnalyze@7
+  inputs:
+    jdkversion: 'JAVA_HOME_17_X64'
+
+- task: SonarQubePublish@7
+  inputs:
+    pollingTimeoutSec: '300'

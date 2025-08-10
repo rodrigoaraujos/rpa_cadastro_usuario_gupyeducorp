@@ -1,6 +1,9 @@
 trigger:
 - master
 
+variables:
+- group: botcity
+
 pool:
   vmImage: 'ubuntu-latest'
 
