@@ -8,7 +8,7 @@ from botcity.maestro import BotMaestroSDK
 from parametros import Parametros, inicializar_componentes
 
 BotMaestroSDK.RAISE_NOT_CONNECTED = False
-maestro = BotMaestroSDK()
+maestro = BotMaestroSDK.from_sys_args()
 execution = maestro.from_sys_args().get_execution()
 
 parametros = Parametros(maestro=maestro, debug=True)
@@ -18,7 +18,7 @@ logger, report = inicializar_componentes(parametros, execution)
 def main():
     try:
         logger.info("====INICIO %s====", parametros.nome_processo)
-        logger.info("Task ID is: %s", execution.task_id)
+        logger.info("Task ID is: %s", maestro.task_id)
         logger.info("Task Parameters are: %s", execution.parameters)
         report.start()
 

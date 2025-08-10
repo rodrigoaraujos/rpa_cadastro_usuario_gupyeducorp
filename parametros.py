@@ -9,7 +9,7 @@ import time
 
 import dotenv
 import monitor
-from botcity.maestro import AutomationTaskFinishStatus, BotMaestroSDK
+from botcity.maestro import AutomationTaskFinishStatus
 from google.cloud import secretmanager
 from monitor import Recipients, SmtpAuth
 from slugify import slugify
@@ -131,7 +131,7 @@ def inicializar_componentes(parametros: Parametros, execution):
         logger=logger,
         recipients=parametros.email,
         smtp_auth=parametros.smtp_auth,
-        maestro=monitor.MaestroReport(AutomationTaskFinishStatus, BotMaestroSDK(), execution),
+        maestro=monitor.MaestroReport(AutomationTaskFinishStatus, parametros.maestro, execution),
     )
     return logger, report
 
