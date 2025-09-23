@@ -1,32 +1,55 @@
-[tool.isort]
-profile = "black"
-multi_line_output = 3
-include_trailing_comma = true
-force_grid_wrap = 0
-use_parentheses = true
-ensure_newline_before_comments = true
-line_length = 120
-
-[tool.black]
-line-length = 120
-
-[tool.pylint.FORMAT]
-max-line-length = 120
-
-[tool.pylint.'MESSAGES CONTROL']
-disable = [
-    "C0114", # missing-module-docstring
-    "C0115", # missing-class-docstring
-    "C0116", # missing-function-docstring
-    "R0903", # too-many-instance-attributes
+[project]
+name = "template_dev"
+version = "0.1.0"
+description = "Esse é um código de template, serve de base para desenvolvimento de novos robôs"
+readme = "README.md"
+authors = [
+    { name = "GabrielMoreno", email = "gabrielgoncalvesmoreno@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "lib-core",
 ]
 
-# Permitir módulos compilados em C
-extension-pkg-allow-list = [
-    "win32api",
-    "win32gui",
-    "win32process",
-    "win32con",
-    "pywintypes",
-	"pyodbc"
+[dependency-groups]
+dev = [
+    "pytest-cov>=6.2.1",
+    "pytest>=8.4.1",
+    "taskipy>=1.14.1",
+    "ipykernel>=6.30.0",
+    "ruff>=0.12.7",
+    "google-cloud-secret-manager>=2.24.0",
 ]
+
+[tool.ruff]
+line-length = 79
+extend-exclude = [
+    "__init__.py",
+]
+
+[tool.ruff.lint]
+preview = true
+select = ['I', 'F', 'E', 'W', 'PL', 'PT']
+ignore = ['PT011', 'PT012', 'PLR0912', 'PLR0915']
+
+[tool.ruff.format]
+preview = true
+quote-style = 'single'
+
+[tool.pytest.ini_options]
+pythonpaths = ['.']
+addopts = '-p no:warnings'
+
+[tool.taskipy.tasks]
+pre_test = 'task lint'
+test = 'pytest -s -x --cov=rb_cargas_ciap_dsp -vv'
+post_test = 'coverage html'
+lint = 'ruff check && ruff check --diff'
+format = 'ruff check --fix && ruff format'
+export_requirements = "uv pip compile pyproject.toml -o requirements.txt --no-deps"
+upload_env = "python .gcp/upload_env.py"
+
+
+
+[tool.uv.sources]
+lib-core = { git = "ssh://git@ssh.dev.azure.com/v3/ValgroupDevOps/CoE%20Automa%C3%A7%C3%A3o/lib_core", rev = "dev" }

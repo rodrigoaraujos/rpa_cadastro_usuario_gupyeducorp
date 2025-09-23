@@ -1,0 +1,25 @@
+from pathlib import Path
+
+# Utilize essa camada para utilidades.
+# Um bom exemplo são essas funções abaixo.
+# elas deixam o código mais legível e evitam repetição.
+
+# isso realmente não é apenas para funções de arquivo
+# utilize para qualquer função que seja utilitária
+# se for o caso divida arquivos em utils diferentes
+# exemplo arquivo para utils de arquivos (path)
+# arquivo para utils de matemática. etc.
+
+
+def obter_nome_arquivo(path: str) -> str:
+    """
+    Função para obter o nome do arquivo sem a extensão
+    """
+    return Path(path).stem
+
+
+def obter_nome_arquivo_com_extensao(path: str) -> str:
+    """
+    Função para obter o nome do arquivo com a extensão.
+    """
+    return Path(path).name

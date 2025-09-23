@@ -1,7 +1,8 @@
-import os
 import sys
+from pathlib import Path
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
-from parametros import Parametros  # pylint: disable=wrong-import-position
+ROOT_DIR = Path(__file__).resolve().parents[2]
+bot_id = str(ROOT_DIR.name).lower()
+sys.path.insert(0, str(ROOT_DIR))
 
-print(Parametros(pipeline=True).bot_id)
+print(bot_id)
