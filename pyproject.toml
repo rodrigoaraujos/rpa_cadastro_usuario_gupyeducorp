@@ -52,4 +52,4 @@ upload_env = "python .gcp/upload_env.py"
 
 
 [tool.uv.sources]
-lib-core = { git = "ssh://git@ssh.dev.azure.com/v3/ValgroupDevOps/CoE%20Automa%C3%A7%C3%A3o/lib_core", rev = "dev" }
+lib-core = { git = "ssh://git@ssh.dev.azure.com/v3/ValgroupDevOps/CoE%20Automa%C3%A7%C3%A3o/lib_core", rev = "master" }

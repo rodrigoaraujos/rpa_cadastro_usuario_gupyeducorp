@@ -636,7 +636,7 @@ wheels = [
 [[package]]
 name = "lib-core"
 version = "1.0.0"
-source = { git = "ssh://git@ssh.dev.azure.com/v3/ValgroupDevOps/CoE%20Automa%C3%A7%C3%A3o/lib_core?rev=dev#1d2e2cc8d933f50f598ca8b6e939d362f7b97dc0" }
+source = { git = "ssh://git@ssh.dev.azure.com/v3/ValgroupDevOps/CoE%20Automa%C3%A7%C3%A3o/lib_core?rev=master#1a9ffc4400a0d2c72eaa8ad9c7b5d9f83e370fe7" }
 dependencies = [
     { name = "botcity-framework-core" },
     { name = "botcity-framework-web" },
@@ -1505,7 +1505,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "lib-core", git = "ssh://git@ssh.dev.azure.com/v3/ValgroupDevOps/CoE%20Automa%C3%A7%C3%A3o/lib_core?rev=dev" }]
+requires-dist = [{ name = "lib-core", git = "ssh://git@ssh.dev.azure.com/v3/ValgroupDevOps/CoE%20Automa%C3%A7%C3%A3o/lib_core?rev=master" }]
 
 [package.metadata.requires-dev]
 dev = [
