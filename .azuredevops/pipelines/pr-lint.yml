@@ -3,9 +3,21 @@ trigger: none
 pool:
   vmImage: 'ubuntu-latest'
 
+variables:
+- group: PipelineKeys
+
 steps:
+- script: |
+    mkdir -p ~/.ssh
+    echo "$SSH_KEY" > ~/.ssh/PIPELINE
+    chmod 600 ~/.ssh/PIPELINE
+    eval $(ssh-agent -s)
+    ssh-add ~/.ssh/PIPELINE
+    ssh-keyscan github.com >> ~/.ssh/known_hosts
+  displayName: 'Configurar chave SSH PIPELINE'
 
 - checkout: self
+  persistCredentials: true
 
 - task: UsePythonVersion@0
   inputs:

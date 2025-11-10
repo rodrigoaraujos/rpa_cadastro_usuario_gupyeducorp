@@ -19,3 +19,4 @@ def somar_numeros(soma_dto: somaDTO, settings: Settings) -> int:
     logger.info('resultado de %s + %s é %s', soma_dto.a, soma_dto.b, resultado)
 
     return resultado
+
