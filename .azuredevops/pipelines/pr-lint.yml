@@ -3,19 +3,37 @@ trigger: none
 pool:
   vmImage: 'ubuntu-latest'
 
-variables:
-- group: PipelineKeys
-
 steps:
-- script: |
-    mkdir -p ~/.ssh
-    echo "$SSH_KEY" > ~/.ssh/PIPELINE
-    chmod 600 ~/.ssh/PIPELINE
-    eval $(ssh-agent -s)
-    ssh-add ~/.ssh/PIPELINE
-    ssh-keyscan github.com >> ~/.ssh/known_hosts
-  displayName: 'Configurar chave SSH PIPELINE'
 
+- task: DownloadSecureFile@1
+  name: sshKey
+  displayName: 'Baixar Chave SSH Segura (Base64)'
+  inputs:
+    secureFile: 'ssh_pipeline.txt'
+
+
+- script: |
+    BASE64_KEY=$(cat $(sshKey.secureFilePath))
+    
+    DECODED_KEY_PATH="/home/vsts/.ssh/id_rsa_pipeline"
+    
+    mkdir -p ~/.ssh
+    echo "$BASE64_KEY" | base64 -d > "$DECODED_KEY_PATH"
+    
+    chmod 600 "$DECODED_KEY_PATH"
+    
+    eval "$(ssh-agent -s)"
+    ssh-add "$DECODED_KEY_PATH"
+    
+    echo "Host ssh.dev.azure.com
+      HostName ssh.dev.azure.com
+      User git
+      IdentityFile $DECODED_KEY_PATH
+      IdentitiesOnly yes" > ~/.ssh/config
+    chmod 600 ~/.ssh/config
+    
+    ssh -T git@ssh.dev.azure.com || true
+  displayName: 'Configurar SSH com Decodificação Base64'
 - checkout: self
   persistCredentials: true
 
