@@ -2,6 +2,7 @@ import logging
 
 from config.settings import Settings
 from entities.dto_example import somaDTO
+from abstract.gupy_login_base import GupyLoginBase
 
 # Essa camada é responsável pela maioria das regras de negócio
 # utilize-a para criar arquivos.py que atendam cada caso de uso
@@ -9,14 +10,10 @@ from entities.dto_example import somaDTO
 # e de cada função
 
 
-def somar_numeros(soma_dto: somaDTO, settings: Settings) -> int:
+def login_gupy(settings: Settings) -> int:
     logger = logging.getLogger(settings.BOT_NAME)
 
-    logger.info('iniciando a soma de %s + %s', soma_dto.a, soma_dto.b)
+    gupy = GupyLoginBase(settings, None)  # TODO: PASSAR A PÁGINA DO PLAYWRIGHT AQUI
 
-    resultado = soma_dto.a + soma_dto.b
-
-    logger.info('resultado de %s + %s é %s', soma_dto.a, soma_dto.b, resultado)
-
-    return resultado
-
+    gupy.type("veja a função e passe o necessário")
+    # exemplo: gupy.type(gupy.input_usuario, "meu_usuario")

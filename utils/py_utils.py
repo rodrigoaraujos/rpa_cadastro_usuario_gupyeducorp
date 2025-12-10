@@ -23,3 +23,11 @@ def obter_nome_arquivo_com_extensao(path: str) -> str:
     Função para obter o nome do arquivo com a extensão.
     """
     return Path(path).name
+
+
+def to_br_date(value):
+    if value is None:
+        return ''
+    if hasattr(value, 'strftime') and callable(value.strftime):
+        return value.strftime('%d.%m.%Y')
+    return str(value)
