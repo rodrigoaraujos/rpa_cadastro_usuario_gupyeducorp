@@ -1,4 +1,7 @@
 from pathlib import Path
+from twocaptcha import TwoCaptcha
+from config.settings import Settings
+
 
 # Utilize essa camada para utilidades.
 # Um bom exemplo são essas funções abaixo.
@@ -31,3 +34,7 @@ def to_br_date(value):
     if hasattr(value, 'strftime') and callable(value.strftime):
         return value.strftime('%d.%m.%Y')
     return str(value)
+
+def resolver_captcha(token, url, data_sitekey):
+    solver = TwoCaptcha(token)
+    return solver.recaptcha(data_sitekey,url)

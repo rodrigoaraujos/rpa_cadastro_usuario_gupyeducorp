@@ -1,6 +1,5 @@
-from lib_sap.config.settings import Settings
-from lib_sap.fiori.abstract.playwright_base import PlaywrightBase
-
+from abstract.playwright_base import PlaywrightBase
+from config.settings import Settings
 
 class GupyLoginBase(PlaywrightBase):
     def __init__(self, settings: Settings, page):
@@ -9,14 +8,20 @@ class GupyLoginBase(PlaywrightBase):
 
         # TODO: PREENCHER OS SELECTORS DE LOGIN DA GUPY AQUI
 
-        self.input_usuario = '#USERNAME_FIELD-inner'
+        self.input_cpf = '[type="text"]'
 
-        self.input_password = '#PASSWORD_FIELD-inner'
+        self.btn_continuar = '[class="n-button"]'
+
+        self.input_usuario = '#username'
+
+        self.input_password = '#password'
 
         self.select_idioma = '#LANGUAGE_SELECT'
 
         self.input_client = '#CLIENT_FIELD-inner'
 
-        self.btn_login = '#LOGIN_LINK'
+        self.btn_login = '[type="submit"]'
+
+        self.btn_login_data_sitekey = ''
 
         self.btn_area = '#meAreaHeaderButton'

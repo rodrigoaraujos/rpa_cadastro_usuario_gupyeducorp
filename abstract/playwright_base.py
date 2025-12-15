@@ -4,7 +4,8 @@ from functools import wraps
 from playwright.sync_api import ElementHandle, Page
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
-from lib_sap.config.settings import Settings
+from config.settings import Settings
+
 
 
 def wait_loading_disappear():
@@ -205,6 +206,21 @@ class PlaywrightBase:
         except PlaywrightTimeoutError:
             self.logger.error(f'Elemento não encontrado para leitura: {seletor}')
             return ''
+
+
+    def get_attr(self, seletor: str, attr: str):
+        try:
+            element = self._find_element(seletor)
+            if element:
+                attribute = element.get_attribute(attr)
+            else:
+                attribute = f'elemento `{seletor}` não encontrado'
+            self.logger.debug(f'Texto obtido de {seletor}: {attribute}')
+            return attribute
+        except PlaywrightTimeoutError:
+            self.logger.error(f'Elemento não encontrado para leitura: {seletor}')
+            return ''
+
 
     @wait_loading_disappear()
     def wait_for_element(self, seletor: str, timeout: int = 50000, raise_error: bool = True) -> bool:

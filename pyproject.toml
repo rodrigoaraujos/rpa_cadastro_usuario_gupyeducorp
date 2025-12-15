@@ -8,7 +8,9 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "2captcha-python>=2.0.2",
     "lib-core",
+    "pydantic-settings>=2.10.1",
 ]
 
 [dependency-groups]
@@ -19,6 +21,7 @@ dev = [
     "ipykernel>=6.30.0",
     "ruff>=0.12.7",
     "google-cloud-secret-manager>=2.24.0",
+    "pytest-playwright>=0.7.2",
 ]
 
 [tool.ruff]
