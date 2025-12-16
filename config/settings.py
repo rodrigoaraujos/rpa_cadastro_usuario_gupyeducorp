@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from lib_core.configs.settings import Settings as core_settings
+from settings import Settings as core_settings
 from pydantic import Field
 from pydantic_settings import SettingsConfigDict
 
