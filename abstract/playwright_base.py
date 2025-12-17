@@ -3,6 +3,7 @@ from functools import wraps
 
 from playwright.sync_api import ElementHandle, Page
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
+from abstract.recaptcha_v3_solver import RecaptchaV3Solver
 
 from config.settings import Settings
 
@@ -244,3 +245,16 @@ class PlaywrightBase:
             self.logger.debug(f"Selecionou '{valor}' em {seletor}")
         except PlaywrightTimeoutError:
             self.logger.error(f'Dropdown não encontrado: {seletor}')
+
+    def resolver_recaptcha_v3(self, site_key, site_url, action="submit"):
+        token = self.resolver_recaptcha(
+            site_key=site_key,
+            site_url=site_url,
+            action=action
+        )
+
+        self.page.evaluate(
+            """(token) => {
+                document.getElementById("g-recaptcha-response").innerHTML = token;
+            }""", token
+        )

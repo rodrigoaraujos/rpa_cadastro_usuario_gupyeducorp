@@ -2,7 +2,7 @@ from lib_core.frameworks.bot_framework import BotBaseFramework
 
 from config.settings import Settings
 from entities.dto_example import somaDTO
-from use_cases.login_gupy_use_case import somar_numeros
+from use_cases.gupy_login_use_case import somar_numeros
 
 # Primeiro vá em projects.toml e altere o nome do projeto
 # para o nome do seu bot em letras minúsculas e sem espaços

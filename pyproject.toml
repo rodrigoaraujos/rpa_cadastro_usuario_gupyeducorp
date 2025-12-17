@@ -9,8 +9,9 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "2captcha-python>=2.0.2",
-    "playwright>=1.57.0",
+    "lib-core",
     "pydantic-settings>=2.10.1",
+    "pytest-mock>=3.15.1",
 ]
 
 [dependency-groups]
@@ -51,3 +52,8 @@ lint = 'ruff check && ruff check --diff'
 format = 'ruff check --fix && ruff format'
 export_requirements = "uv pip compile pyproject.toml -o requirements.txt --no-deps"
 upload_env = "python .gcp/upload_env.py"
+
+
+
+[tool.uv.sources]
+lib-core = { git = "ssh://git@ssh.dev.azure.com/v3/ValgroupDevOps/CoE%20Automa%C3%A7%C3%A3o/lib_core", rev = "master" }

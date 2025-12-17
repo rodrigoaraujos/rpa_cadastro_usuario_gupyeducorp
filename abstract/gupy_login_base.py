@@ -8,20 +8,24 @@ class GupyLoginBase(PlaywrightBase):
 
         # TODO: PREENCHER OS SELECTORS DE LOGIN DA GUPY AQUI
 
-        self.input_cpf = '[type="text"]'
+        self.URL = "https://niduu.com/admin/"
 
-        self.btn_continuar = '[class="n-button"]'
+        self.input_cpf = '//*[@id="app"]/div/div/div/div[1]/div[1]/div[1]/form/div/input'
 
-        self.input_usuario = '#username'
+        self.btn_continuar = '//*[@id="app"]/div/div/div/div[1]/div[1]/div[1]/form/button'
 
-        self.input_password = '#password'
+        self.input_usuario = '//*[@id="username"]'
+
+        self.input_password = '//*[@id="password"]'
+
+        self.btn_login = '//*[@id="kc-form-login"]/button'
+
+        self.recaptcha_sitekey = '6LcEhf8ZAAAAAOfYkqlZkCElDMyttbwsNuxSFU69'
 
         self.select_idioma = '#LANGUAGE_SELECT'
 
         self.input_client = '#CLIENT_FIELD-inner'
 
-        self.btn_login = '[type="submit"]'
-
-        self.btn_login_data_sitekey = ''
-
         self.btn_area = '#meAreaHeaderButton'
+
+        self.recaptcha_action = "submit"
